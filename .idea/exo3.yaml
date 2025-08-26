@@ -1,0 +1,170 @@
+openapi: 3.0.3
+info:
+  title: Task API
+  version: 1.0.0
+
+paths:
+  /tasks:
+    get:
+      summary: recupere tous les taches
+      responses:
+        "200":
+          description: liste de tous les taches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    title:
+                      type: string
+                      example: Faire les courses
+                    completed:
+                      type: boolean
+                      example: false
+    post:
+      summary: Cree de nouvelle taches
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  title:
+                    type: string
+                    example: Faire les courses
+                  completed:
+                    type: boolean
+                    example: false
+      responses:
+        "201":
+          description: liste des tâches créées
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    title:
+                      type: string
+                      example: Faire les courses
+                    completed:
+                      type: boolean
+                      example: false
+    delete:
+      summary: supp plusieurs tâches
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+            example: [1, 2, 3]
+      responses:
+        "200":
+          description: liste des tâches supprimées
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    title:
+                      type: string
+                      example: Faire les courses
+                    completed:
+                      type: boolean
+                      example: false
+
+  /tasks/{id}:
+    get:
+      summary: recuprrer une tache par son id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description:  tache demandée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  title:
+                    type: string
+                    example: Faire les courses
+                  completed:
+                    type: boolean
+                    example: false
+        "404":
+          description: tache introuvable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Task not found
+
+    delete:
+      summary: Suppr une tache par son id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: tache supprimée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  title:
+                    type: string
+                    example: faire les courses
+                  completed:
+                    type: boolean
+                    example: false
+        "404":
+          description: tache introuvable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Task not found
