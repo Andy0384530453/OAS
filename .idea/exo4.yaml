@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  title: api produits
+  version: "1.0.0"
+
+paths:
+  /products:
+    get:
+      summary: recupere une list de produit
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/q'
+      responses:
+        '200':
+          description: list des produit
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/product'
+              examples:
+                plussieur_produit:
+                  value:
+                    - name: "lait"
+                      expiration_datetime: "2025-09-05t12:00:00"
+                      price: 2.5
+                    - name: "pain"
+                      expiration_datetime: "2025-09-03t08:00:00"
+                      price: 1.2
+                list_vide:
+                  value: []
+
+components:
+  schemas:
+    product:
+      type: object
+      properties:
+        name:
+          type: string
+        expiration_datetime:
+          type: string
+          format: date-time
+        price:
+          type: number
+          format: float
+
+  parameters:
+    limit:
+      name: limit
+      in: query
+      description: nombre max d'elements
+      required: false
+      schema:
+        type: integer
+      example: 10
+    q:
+      name: q
+      in: query
+      description: terme de recheche
+      required: false
+      schema:
+        type: string
+      example: "lait"
